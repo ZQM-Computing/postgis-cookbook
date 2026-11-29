@@ -66,7 +66,7 @@ free to use.
 This template is **not** a completed client project or production migration
 case study. It makes no claim of savings, regulatory certification or
 deployment readiness. For a fit discussion, contact
-[Alex Zelenski](mailto:alexzelenski@outlook.com) without sending credentials
+[ZQM Computing](mailto:zqmcomputing@gmail.com) without sending credentials
 or confidential datasets by ordinary email.
 
 ## How the patterns fit together
