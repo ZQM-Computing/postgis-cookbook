@@ -169,6 +169,28 @@ This is a controlled experiment, not a universal index-performance claim. Planne
 
 All features are synthetic. Coordinates fall around Volusia County, Florida so the projected-CRS examples are geographically sensible, but the parcels, sites, service areas, and observations do not represent real property, infrastructure, or people.
 
+## CRS and spatial semantics
+
+The examples store longitude/latitude in `geometry(..., 4326)`, use `geography` for meter-based distance and area, and transform to Florida State Plane East (EPSG:2236) when a projected measurement is appropriate. EPSG:2236 uses US survey feet; convert units explicitly when reporting acres or other measures. GeoJSON and projected geometries are not interchangeable without a deliberate transformation. These examples do not establish survey accuracy or legal parcel boundaries.
+
+## Data provenance and licensing
+
+The bundled database and all example features are synthetic, geographically shaped around Volusia County only for demonstration. No real property, infrastructure, or people are represented. Repository code is MIT-licensed; PostgreSQL, PostGIS, Docker images, and any user-supplied datasets retain their own licenses and terms. Do not infer source rights or suitability from a synthetic example.
+
+## Security
+
+The Compose database enables PostgreSQL `trust` authentication and binds the host port to `127.0.0.1`; this is for the disposable local demo only. Never expose or reuse it for shared or production data. Treat database contents and SQL inputs as sensitive/untrusted, use least-privilege roles and reviewed authentication in real deployments, and do not commit credentials or private parcel/utility records. Follow [SECURITY.md](SECURITY.md) for vulnerability reporting.
+
+## Relationships
+
+- **Analytical companion:** [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) explores similar analytical questions with an embedded engine.
+- **Network-analysis extension:** [pgrouting-cookbook](https://github.com/ZQM-Computing/pgrouting-cookbook) demonstrates routing patterns on PostGIS.
+- **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is a documentation index; these links do not imply a shared runtime or deployment.
+
+## Maintenance
+
+Maintained by ZQM Computing. The configured validation workflow is the source of truth for automated checks on the exact commit. The tiny synthetic fixture and query-plan checks are not representative production benchmarks; repeat performance and recovery testing on representative data, hardware, and PostgreSQL/PostGIS versions before deployment.
+
 ## Contributing
 
 Issues and pull requests are welcome — especially patterns with a runnable example, the production problem it solves, and the trade-off it makes. Please keep examples deterministic and free of real parcel, utility, customer, or otherwise sensitive data. See [`CONTRIBUTING.md`](https://github.com/ZQM-Computing/postgis-cookbook/blob/main/CONTRIBUTING.md).
