@@ -88,7 +88,7 @@ The operating model is deliberate: validate before promotion, enforce coordinate
 
 ## Quick start
 
-Requirements: Docker Engine or Docker Desktop with Compose v2. Make is optional.
+Requirements: Docker Engine or Docker Desktop with Compose v2. Make is optional. The demo container uses PostgreSQL 16 / PostGIS 3.4, binds its host port to `127.0.0.1`, and enables PostgreSQL `trust` authentication for this disposable local environment only. Do not expose this Compose configuration to a network or reuse it for shared or production data.
 
 ```bash
 git clone https://github.com/ZQM-Computing/postgis-cookbook.git
@@ -104,7 +104,7 @@ Useful commands:
 ```bash
 make psql       # open psql in the demo database
 make validate   # rerun the full example + assertion suite
-make reset      # remove the demo volume and rebuild from scratch
+make reset      # DESTRUCTIVE: remove the demo volume and rebuild from scratch
 make down       # stop the database, keeping the volume
 ```
 
@@ -119,7 +119,8 @@ bash scripts/wait_for_db.sh
 docker compose exec -T db psql -U patterns -d postgis_patterns -v ON_ERROR_STOP=1 < sql/00_extensions_and_schema.sql
 docker compose exec -T db psql -U patterns -d postgis_patterns -v ON_ERROR_STOP=1 < sql/01_sample_data.sql
 docker compose exec -T db psql -U patterns -d postgis_patterns -v ON_ERROR_STOP=1 < patterns/01_indexing.sql
-# Continue with patterns 02–08, the read-only Example 07 view, then tests/assertions.sql.
+# Continue with patterns/02_spatial_joins.sql through patterns/08_environmental_constraints.sql,
+# then examples/07-environmental-constraints/run.sql and tests/assertions.sql.
 ```
 
 ## Design principles
@@ -201,15 +202,7 @@ The configured CI workflow is the source of truth for automated checks. A passin
 
 ## Installation
 
-No package to install — the runnable examples run against the demo database in Docker:
-
-```bash
-docker compose up -d db
-```
-
-The Makefile documents the main workflows: `make validate` reruns the full example + assertion suite, `make psql` opens psql in the demo database, `make reset` rebuilds the demo from scratch, and `make down` stops the database.
-
-Requires Docker Engine with Compose v2.
+There is no application package to install. The local Docker Compose database is the runtime for the SQL examples; follow [Quick start](#quick-start) to create it and execute the suite.
 
 ## License
 
