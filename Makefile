@@ -11,7 +11,7 @@ psql:
 	docker compose exec db psql -U patterns -d postgis_patterns
 
 demo: up
-	bash scripts/run_examples.sh
+	POSTGIS_CONFIRM_DESTRUCTIVE=postgis_patterns bash scripts/run_examples.sh
 
 validate: up
 	bash scripts/run_examples.sh
