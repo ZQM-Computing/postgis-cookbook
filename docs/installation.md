@@ -14,11 +14,13 @@ From a clean checkout:
 ```bash
 docker --version
 docker compose version
+cp .env.example .env
+# Edit .env and replace the placeholder with a unique local password.
 docker compose up -d db
-bash scripts/run_examples.sh
+POSTGIS_CONFIRM_DESTRUCTIVE=postgis_patterns bash scripts/run_examples.sh
 ```
 
-The runner waits for the database, creates required extensions and synthetic data, executes patterns, and runs assertions. Review `docker-compose.yml` before first start to confirm image tags, port binding, volume name, and local demo credentials. The stack uses PostgreSQL trust authentication for a disposable local database only. Never expose it to a network or reuse it for shared/production data.
+The runner waits for the database, creates required extensions and synthetic data, executes patterns, and runs assertions. **The sample-data script truncates and reloads the demo tables.** The runner therefore refuses to execute unless `POSTGIS_CONFIRM_DESTRUCTIVE=postgis_patterns` is explicitly set. This is an operator acknowledgement, not automatic proof that the target is disposable. Review the Compose project, container, volume, image, and loopback port before starting. Compose requires `POSTGIS_PASSWORD` from the local ignored `.env` file; network clients must authenticate. Never expose the service or reuse its database for shared/production data.
 
 ## Optional validation
 
