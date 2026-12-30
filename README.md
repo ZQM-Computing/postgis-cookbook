@@ -55,13 +55,15 @@ There is no application package to install. The local Docker Compose database is
 
 ### Quick start
 
-Requirements: Docker Engine or Docker Desktop with Compose v2. Make is optional. The demo container uses PostgreSQL 16 / PostGIS 3.4, binds its host port to `127.0.0.1`, and enables PostgreSQL `trust` authentication for this disposable local environment only. Do not expose this Compose configuration to a network or reuse it for shared or production data.
+Requirements: Docker Engine or Docker Desktop with Compose v2. Make is optional. The demo container uses PostgreSQL 16 / PostGIS 3.4, binds its host port to `127.0.0.1`, and requires a unique password from the ignored local `.env` file. The example runner truncates and reloads synthetic demo tables and therefore requires an explicit `POSTGIS_CONFIRM_DESTRUCTIVE=postgis_patterns` acknowledgement. Do not expose this Compose configuration or reuse it for shared or production data.
 
 ```bash
 git clone https://github.com/ZQM-Computing/postgis-cookbook.git
 cd postgis-cookbook
+cp .env.example .env
+# Edit .env and replace the placeholder password.
 docker compose up -d db
-bash scripts/run_examples.sh
+POSTGIS_CONFIRM_DESTRUCTIVE=postgis_patterns bash scripts/run_examples.sh
 ```
 
 The runner waits for PostgreSQL, creates the extensions and sample data, executes every pattern, and finishes with smoke-test assertions. CI then executes the read-only `EXPLAIN (ANALYZE, BUFFERS)` benchmark harness to catch query regressions and syntax/runtime errors; the tiny fixture is not a performance benchmark.
@@ -70,8 +72,8 @@ Useful commands:
 
 ```bash
 make psql       # open psql in the demo database
-make validate   # rerun the full example + assertion suite
-make reset      # DESTRUCTIVE: remove the demo volume and rebuild from scratch
+POSTGIS_CONFIRM_DESTRUCTIVE=postgis_patterns make validate  # rerun the destructive example + assertion suite
+POSTGIS_CONFIRM_RESET=postgis_patterns make reset  # DESTRUCTIVE: remove the demo volume
 make down       # stop the database, keeping the volume
 ```
 
