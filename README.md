@@ -82,6 +82,9 @@ If Make is unavailable, use `docker compose` directly and run the SQL files in t
 ### Manual run
 
 ```bash
+# Required acknowledgement: the sample-data SQL truncates/reloads demo tables.
+: "${POSTGIS_CONFIRM_DESTRUCTIVE:?Set to postgis_patterns only after confirming this is the disposable demo database}"
+[[ "$POSTGIS_CONFIRM_DESTRUCTIVE" == "postgis_patterns" ]]
 docker compose up -d db
 bash scripts/wait_for_db.sh
 
