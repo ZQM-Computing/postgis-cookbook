@@ -15,7 +15,6 @@
 
 [![Validate examples](https://github.com/ZQM-Computing/postgis-cookbook/actions/workflows/validate.yml/badge.svg)](https://github.com/ZQM-Computing/postgis-cookbook/actions)
 
-
 ## Purpose and scope
 
 A runnable **PostgreSQL/PostGIS spatial database cookbook** for GIS analysts, backend developers, and data engineers. Learn spatial SQL, GiST/SP-GiST/BRIN indexes, spatial joins, K-nearest-neighbor (KNN) queries, CRS/SRID management, geometry validation, partitioning, query-plan analysis, and vector tiles with `ST_AsMVT`. Synthetic fixtures and automated checks make the examples reproducible; workload-specific performance and production suitability still require validation.
@@ -47,7 +46,7 @@ See [docs/installation.md](docs/installation.md) for software setup, platform pr
 
 ## Prerequisites
 
-### Installation
+### Local database setup
 
 There is no application package to install. The local Docker Compose database is the runtime for the SQL examples; follow [Quick start](#quick-start) to create it and execute the suite.
 
@@ -208,8 +207,6 @@ The Compose database enables PostgreSQL `trust` authentication and binds the hos
 
 ## Relationships
 
-### Relationships
-
 - **Analytical companion:** [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) explores similar analytical questions with an embedded engine.
 - **Network-analysis extension:** [pgrouting-cookbook](https://github.com/ZQM-Computing/pgrouting-cookbook) demonstrates routing patterns on PostGIS.
 - **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is a documentation index; these links do not imply a shared runtime or deployment.
@@ -232,8 +229,6 @@ The Compose database enables PostgreSQL `trust` authentication and binds the hos
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for all ZQM geospatial pattern repos
 
 ## Maintenance
-
-### Maintenance
 
 Maintained by ZQM Computing. The configured validation workflow is the source of truth for automated checks on the exact commit. The tiny synthetic fixture and query-plan checks are not representative production benchmarks; repeat performance and recovery testing on representative data, hardware, and PostgreSQL/PostGIS versions before deployment.
 
