@@ -41,6 +41,10 @@ The examples use a small, synthetic dataset shaped like a Florida county: servic
 
 **Validation scope:** The included examples and CI checks exercise the documented SQL against the synthetic demo fixture. The fixture is useful for correctness and smoke tests, not representative performance benchmarking; CI does not establish production readiness or successful recovery procedures.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 ### Installation
