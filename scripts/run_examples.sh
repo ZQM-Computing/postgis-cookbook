@@ -2,6 +2,14 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+
+# sql/01_sample_data.sql TRUNCATEs and reloads every demo table.
+# Require an explicit acknowledgement before running the full suite.
+if [[ "${POSTGIS_CONFIRM_DESTRUCTIVE:-}" != "postgis_patterns" ]]; then
+  echo "Refusing to run destructive demo suite. Set POSTGIS_CONFIRM_DESTRUCTIVE=postgis_patterns after confirming this is the disposable cookbook database." >&2
+  exit 2
+fi
+
 bash scripts/wait_for_db.sh
 
 run_sql() {
