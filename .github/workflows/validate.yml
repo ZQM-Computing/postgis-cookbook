@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   postgis:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     name: Run SQL examples and assertions
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     defaults:
